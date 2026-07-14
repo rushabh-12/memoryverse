@@ -1,0 +1,71 @@
+<h2>MemoryVerse logo — animated CSS/SVG (no asset files)</h2>
+<p class="subtitle">Each is live & animating. They'd sit on the title screen and double as the favicon. Pick a direction.</p>
+
+<style>
+  .logobox{ display:flex; align-items:center; justify-content:center; height:200px; border-radius:14px; }
+  .word{ font-weight:900; letter-spacing:.5px; }
+  /* A: neon memory orb */
+  .a-bg{ background:radial-gradient(circle at 50% 40%, #16233f, #070b16); }
+  .orb{ width:96px;height:96px;border-radius:50%; position:relative;
+        background:radial-gradient(circle at 35% 30%, #7fe3ff, #1d6f9e 60%, #0b2a40);
+        box-shadow:0 0 28px rgba(90,210,255,.7), inset 0 0 24px rgba(0,0,0,.5);
+        animation:pulse 2.4s ease-in-out infinite;}
+  .orb::before{content:"";position:absolute;inset:18px;border-radius:50%;
+        border:3px solid rgba(220,245,255,.5);
+        background:
+          radial-gradient(circle at 50% 50%, transparent 38%, rgba(127,227,255,.25) 40%);
+        }
+  /* neural squiggle */
+  .orb::after{content:"";position:absolute;inset:0;border-radius:50%;
+        background:
+          repeating-conic-gradient(from 0deg, transparent 0 18deg, rgba(180,235,255,.18) 18deg 20deg);
+        animation:spin 9s linear infinite;}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* B: retro CRT */
+  .b-bg{ background:linear-gradient(#caa978,#8a5c2e); }
+  .crt{ width:150px;height:120px;border-radius:14px;background:#3a2a1a;border:6px solid #5a3d22;
+        position:relative; box-shadow:0 8px 14px rgba(0,0,0,.4); }
+  .crt .screen{ position:absolute;inset:14px;border-radius:8px;
+        background:radial-gradient(circle at 50% 40%, #2bd6c0, #0d6b62);
+        overflow:hidden; box-shadow:inset 0 0 16px rgba(0,0,0,.6);}
+  .crt .screen::before{content:"MV";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+        font-weight:900;font-size:42px;color:#eafffb;text-shadow:0 0 8px rgba(255,255,255,.6);}
+  .crt .scan{position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 3px, rgba(0,0,0,.18) 3px 4px);
+        animation:scan 4s linear infinite;}
+  @keyframes scan{to{background-position:0 40px}}
+
+  /* C: minimal wordmark + spark */
+  .c-bg{ background:linear-gradient(#0f1626,#1a2740); }
+  .spark{ width:18px;height:18px;margin-right:6px;border-radius:50%;
+          background:radial-gradient(circle,#fff,#7fe3ff 50%,transparent 70%);
+          box-shadow:0 0 14px #7fe3ff; animation:twinkle 1.8s ease-in-out infinite;}
+  @keyframes twinkle{0%,100%{opacity:.5;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+  .shimmer{ background:linear-gradient(90deg,#9fd8ff,#fff,#9fd8ff); background-size:200% auto;
+            -webkit-background-clip:text; background-clip:text; color:transparent;
+            animation:sh 3s linear infinite;}
+  @keyframes sh{to{background-position:200% center}}
+</style>
+
+<div class="cards">
+  <div class="card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="card-image"><div class="logobox a-bg"><div class="orb"></div></div></div>
+    <div class="card-body"><h3>A — Neon memory orb</h3>
+      <p>A glowing neural orb that pulses + slowly rotates. Sci-fi leaning, very "game". Wordmark sits beside/below it.</p></div>
+  </div>
+
+  <div class="card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="card-image"><div class="logobox b-bg"><div class="crt"><div class="screen"></div><div class="scan"></div></div></div></div>
+    <div class="card-body"><h3>B — Retro CRT "MV"</h3>
+      <p>A 90's TV with scanlines showing "MV". Playful, nostalgic, ties to the 90's theme. Animated scanline sweep.</p></div>
+  </div>
+
+  <div class="card" data-choice="c" onclick="toggleSelect(this)">
+    <div class="card-image"><div class="logobox c-bg" style="gap:4px"><span class="spark"></span><span class="word shimmer" style="font-size:34px">MemoryVerse</span></div></div>
+    <div class="card-body"><h3>C — Minimal shimmer wordmark</h3>
+      <p>Clean "MemoryVerse" with a twinkling memory-spark and a shimmer sweep across the text. Theme-neutral, works for both rooms.</p></div>
+  </div>
+</div>
+
+<p class="subtitle" style="margin-top:14px">These are direction sketches — I'll refine whichever you pick (and pair it with the wordmark). Click one, or describe what you'd prefer.</p>

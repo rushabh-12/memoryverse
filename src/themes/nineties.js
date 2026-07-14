@@ -1,0 +1,27 @@
+export const nineties = {
+  id: "nineties",
+  name: "90's Living Room",
+  objects: [
+    { id: "tv",        label: "TV",        icon: "tv",        zone: "shelf",   synonyms: ["television"] },
+    { id: "vcr",       label: "VCR",       icon: "vcr",       zone: "shelf",   synonyms: ["vhs", "tape"] },
+    { id: "telephone", label: "Telephone", icon: "telephone", zone: "surface", synonyms: ["phone"] },
+    { id: "lamp",      label: "Lamp",      icon: "lamp",      zone: "surface" },
+    { id: "clock",     label: "Clock",     icon: "clock",     zone: "shelf" },
+    { id: "painting",  label: "Painting",  icon: "painting",  zone: "shelf",   synonyms: ["picture", "frame"] },
+    { id: "window",    label: "Window",    icon: "window",    zone: "shelf" },
+    { id: "sofa",      label: "Sofa",      icon: "sofa",      zone: "floor",   synonyms: ["couch"] },
+    { id: "chair",     label: "Chair",     icon: "chair",     zone: "floor" },
+    { id: "rug",       label: "Rug",       icon: "rug",       zone: "floor",   synonyms: ["carpet"] },
+    { id: "plant",     label: "Plant",     icon: "plant",     zone: "floor" },
+    { id: "books",     label: "Books",     icon: "books",     zone: "shelf",   synonyms: ["book"] },
+    { id: "radio",     label: "Radio",     icon: "radio",     zone: "floor" },
+    { id: "guitar",    label: "Guitar",    icon: "guitar",    zone: "floor" },
+    { id: "cassette",  label: "Cassette",  icon: "cassette",  zone: "shelf",   synonyms: ["walkman"] },
+  ],
+  decoys: ["umbrella", "laptop", "microwave", "skateboard", "trophy", "candle"],
+  slots: {
+    shelf:   [{ x: 70, y: 24 }, { x: 84, y: 24 }, { x: 56, y: 26 }],
+    surface: [{ x: 16, y: 40 }, { x: 30, y: 42 }],
+    floor:   [{ x: 18, y: 78 }, { x: 38, y: 82 }, { x: 56, y: 80 }, { x: 78, y: 80 }, { x: 90, y: 78 }],
+  },
+};

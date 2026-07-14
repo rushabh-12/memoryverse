@@ -1,0 +1,85 @@
+<h2>How "real" should the room look?</h2>
+<p class="subtitle">All three replace floating emoji with an actual scene. They differ in depth and effort. Each mini-room below is live CSS.</p>
+
+<style>
+  .demo { position: relative; width: 100%; height: 200px; border-radius: 12px; overflow: hidden; }
+  .shadow { filter: drop-shadow(0 6px 4px rgba(0,0,0,.35)); }
+  .obj { position: absolute; font-size: 30px; }
+</style>
+
+<div class="cards">
+
+  <!-- A: Flat 2D with surfaces -->
+  <div class="card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="demo" style="background:linear-gradient(#caa472 0 58%, #6b4a2a 58% 60%, #8a5a2b 60% 100%);">
+        <!-- wallpaper stripes -->
+        <div style="position:absolute;top:0;left:0;right:0;height:58%;background:repeating-linear-gradient(90deg,#caa472 0 14px,#bd9866 14px 28px);opacity:.6"></div>
+        <!-- window on wall -->
+        <div style="position:absolute;top:10%;left:8%;width:60px;height:48px;background:#a8d3e8;border:5px solid #e8e0d0;border-radius:3px"></div>
+        <!-- shelf unit -->
+        <div style="position:absolute;top:30%;right:8%;width:70px;height:8px;background:#5a3d22;border-radius:2px"></div>
+        <div class="obj" style="top:18%;right:14%;font-size:22px">📚</div>
+        <div class="obj" style="top:18%;right:30%;font-size:22px">🕰️</div>
+        <!-- floor furniture sitting on floor line -->
+        <div style="position:absolute;bottom:8%;left:10%;width:78px;height:40px;background:#7b4a8a;border-radius:8px 8px 4px 4px"></div>
+        <div class="obj" style="bottom:20%;left:18%">🛋️</div>
+        <div class="obj shadow" style="bottom:9%;left:46%">🪑</div>
+        <div class="obj shadow" style="bottom:9%;right:16%">🪴</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A — Flat scene with surfaces</h3>
+      <p>Back wall (wallpaper, window) + floor line. Objects sit ON furniture (shelf, sofa) or on the floor with a drop shadow to ground them. Clean, readable, clearly a room.</p>
+      <p class="label" style="margin-top:6px">Effort: Medium · Mobile: great</p>
+    </div>
+  </div>
+
+  <!-- B: Pseudo-depth / perspective floor -->
+  <div class="card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="demo" style="background:#b89b78;">
+        <!-- back wall -->
+        <div style="position:absolute;top:0;left:0;right:0;height:48%;background:linear-gradient(#c7ad88,#b3936a)"></div>
+        <!-- perspective floor (trapezoid via gradient + skewed rug) -->
+        <div style="position:absolute;bottom:0;left:0;right:0;height:52%;background:linear-gradient(#7a5230,#9c6a3c)"></div>
+        <div style="position:absolute;bottom:6%;left:50%;transform:translateX(-50%) perspective(200px) rotateX(52deg);width:140px;height:70px;background:#9a3b3b;border-radius:6px;opacity:.85"></div>
+        <!-- window -->
+        <div style="position:absolute;top:8%;left:10%;width:54px;height:40px;background:#a8d3e8;border:5px solid #e8e0d0"></div>
+        <div class="obj shadow" style="top:26%;right:14%;font-size:24px">🖼️</div>
+        <div class="obj shadow" style="bottom:30%;left:16%">🛋️</div>
+        <div class="obj shadow" style="bottom:14%;left:46%">🪑</div>
+        <div class="obj shadow" style="bottom:18%;right:18%">🪴</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B — Pseudo-depth (perspective floor)</h3>
+      <p>Angled floor + back wall give a sense of looking INTO a room. Rug recedes in perspective; objects cast shadows. More immersive, more "3D-ish".</p>
+      <p class="label" style="margin-top:6px">Effort: Medium-High · Mobile: good</p>
+    </div>
+  </div>
+
+  <!-- C: Illustrated backdrop + hotspots -->
+  <div class="card" data-choice="c" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="demo" style="background:radial-gradient(circle at 50% 20%, #d8c39c, #b8966a);">
+        <div style="position:absolute;bottom:0;left:0;right:0;height:30%;background:repeating-linear-gradient(90deg,#8a5a2b 0 18px,#7d5026 18px 36px)"></div>
+        <!-- framed art + window pre-drawn -->
+        <div style="position:absolute;top:12%;left:12%;width:46px;height:54px;background:#d8b15a;border:4px solid #fff;border-radius:2px"></div>
+        <div style="position:absolute;top:14%;right:14%;width:56px;height:44px;background:#a8d3e8;border:5px solid #e8e0d0"></div>
+        <div style="position:absolute;bottom:8%;left:50%;transform:translateX(-50%);width:120px;height:34px;background:#9a3b3b;border-radius:40%;opacity:.7"></div>
+        <div class="obj shadow" style="top:40%;left:24%">📺</div>
+        <div class="obj shadow" style="top:38%;right:26%">📻</div>
+        <div class="obj shadow" style="bottom:24%;left:40%">🪑</div>
+        <div class="obj shadow" style="bottom:30%;right:18%">📞</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C — Styled backdrop + floating objects</h3>
+      <p>A richly-styled fixed backdrop per theme (walls, wood floor, rug, window, frames) with objects layered on top with shadows. Much richer than now, but objects still "float" rather than sit on furniture.</p>
+      <p class="label" style="margin-top:6px">Effort: Low-Medium · Mobile: great</p>
+    </div>
+  </div>
+</div>
+
+<p class="subtitle" style="margin-top:16px">Click the one you like, or tell me in the terminal. Note: random placement still works in all three — objects get jittered within the wall/shelf/floor zones.</p>

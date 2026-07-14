@@ -1,0 +1,50 @@
+<h2>MemoryVerse logo — A + C combined</h2>
+<p class="subtitle">Title (shimmer wordmark) on top, neon memory orb beneath. This is the title-screen hero. Live & animating.</p>
+
+<style>
+  .hero{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px;
+         height:340px; border-radius:16px;
+         background:radial-gradient(circle at 50% 30%, #16233f, #070b16 70%); }
+  .title{ display:flex; align-items:center; gap:10px; }
+  .spark{ width:20px;height:20px;border-radius:50%;
+          background:radial-gradient(circle,#fff,#7fe3ff 50%,transparent 70%);
+          box-shadow:0 0 16px #7fe3ff; animation:twinkle 1.8s ease-in-out infinite;}
+  @keyframes twinkle{0%,100%{opacity:.5;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+  .word{ font-weight:900; font-size:52px; letter-spacing:1px;
+         background:linear-gradient(90deg,#9fd8ff,#ffffff,#9fd8ff); background-size:200% auto;
+         -webkit-background-clip:text; background-clip:text; color:transparent;
+         animation:sh 3s linear infinite; text-shadow:0 0 30px rgba(120,210,255,.3);}
+  @keyframes sh{to{background-position:200% center}}
+  .tagline{ color:#5e7fa6; font-size:14px; letter-spacing:3px; text-transform:uppercase; margin-top:-8px;}
+
+  .orb{ width:120px;height:120px;border-radius:50%; position:relative;
+        background:radial-gradient(circle at 35% 30%, #7fe3ff, #1d6f9e 60%, #0b2a40);
+        box-shadow:0 0 36px rgba(90,210,255,.7), inset 0 0 30px rgba(0,0,0,.5);
+        animation:pulse 2.4s ease-in-out infinite;}
+  .orb::before{content:"";position:absolute;inset:22px;border-radius:50%;
+        border:3px solid rgba(220,245,255,.5);
+        background:radial-gradient(circle at 50% 50%, transparent 38%, rgba(127,227,255,.25) 40%);}
+  .orb::after{content:"";position:absolute;inset:0;border-radius:50%;
+        background:repeating-conic-gradient(from 0deg, transparent 0 18deg, rgba(180,235,255,.18) 18deg 20deg);
+        animation:spin 9s linear infinite;}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  /* orbiting dot to tie the 'spark' into the orb */
+  .ring{ position:absolute; inset:-10px; border-radius:50%; animation:spin 6s linear infinite; }
+  .ring i{ position:absolute; top:-3px; left:50%; width:8px;height:8px;border-radius:50%;
+           background:#fff; box-shadow:0 0 10px #7fe3ff; transform:translateX(-50%);}
+</style>
+
+<div class="hero">
+  <div class="title">
+    <span class="spark"></span>
+    <span class="word">MemoryVerse</span>
+  </div>
+  <div class="tagline">Every memory tells a story</div>
+  <div style="position:relative">
+    <div class="orb"></div>
+    <div class="ring"><i></i></div>
+  </div>
+</div>
+
+<p class="subtitle" style="margin-top:14px">Title on top, pulsing orb (with an orbiting spark) below. The "Begin" button would sit under this. Look right? Click it or tell me tweaks (size, colors, tagline, drop the orbiting dot, etc.).</p>

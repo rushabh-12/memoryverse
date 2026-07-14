@@ -1,0 +1,85 @@
+<h2>How should the memory room be displayed?</h2>
+<p class="subtitle">This is the core visual of the game — what the player observes during the timer.</p>
+
+<div class="cards">
+  <div class="card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div style="background:#1e293b;border-radius:8px;padding:16px;font-size:13px;line-height:1.6;">
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;">
+          <div style="background:#334155;border-radius:6px;padding:10px;">🪑<br><span style="color:#94a3b8;font-size:11px">Chair</span></div>
+          <div style="background:#334155;border-radius:6px;padding:10px;">🕰️<br><span style="color:#94a3b8;font-size:11px">Clock</span></div>
+          <div style="background:#334155;border-radius:6px;padding:10px;">🔑<br><span style="color:#94a3b8;font-size:11px">Key</span></div>
+          <div style="background:#334155;border-radius:6px;padding:10px;">📚<br><span style="color:#94a3b8;font-size:11px">Books</span></div>
+          <div style="background:#334155;border-radius:6px;padding:10px;">🏺<br><span style="color:#94a3b8;font-size:11px">Vase</span></div>
+          <div style="background:#334155;border-radius:6px;padding:10px;">🪟<br><span style="color:#94a3b8;font-size:11px">Window</span></div>
+          <div style="background:#334155;border-radius:6px;padding:10px;">🕯️<br><span style="color:#94a3b8;font-size:11px">Candle</span></div>
+          <div style="background:#334155;border-radius:6px;padding:10px;">🖼️<br><span style="color:#94a3b8;font-size:11px">Painting</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A — Icon Grid</h3>
+      <p>Objects shown as emoji icons in a card grid. Clean, fast to build, works on all screens. No spatial logic needed.</p>
+      <div class="pros-cons" style="font-size:12px;margin-top:8px">
+        <div class="pros"><h4>Pros</h4><ul><li>Simplest to build</li><li>Easy to add more rooms</li><li>Mobile-friendly</li></ul></div>
+        <div class="cons"><h4>Cons</h4><ul><li>Feels like a card game, not a "room"</li><li>Less immersive</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div style="background:#1e293b;border-radius:8px;padding:12px;font-size:12px;position:relative;height:140px;">
+        <div style="position:absolute;bottom:10px;left:0;right:0;height:40px;background:#2d1f0e;border-radius:4px;"></div>
+        <div style="position:absolute;bottom:50px;left:10px;right:10px;height:90px;background:#3b2a1a;border-radius:4px;border-bottom:3px solid #2d1f0e;"></div>
+        <div style="position:absolute;top:10px;left:12px;width:28px;height:70px;background:#4a3728;border-radius:3px;border:1px solid #6b5040;display:flex;align-items:center;justify-content:center;font-size:18px;">🪑</div>
+        <div style="position:absolute;top:18px;right:20px;font-size:20px;">🕰️</div>
+        <div style="position:absolute;top:60px;left:50%;font-size:16px;">🔑</div>
+        <div style="position:absolute;top:20px;left:40%;font-size:16px;">📚</div>
+        <div style="position:absolute;bottom:48px;right:12px;font-size:18px;">🏺</div>
+        <div style="position:absolute;top:8px;left:35%;width:30px;height:40px;background:#1a3a5c;border:2px solid #2d5f8a;border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:14px;">🪟</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B — CSS Scene Room</h3>
+      <p>Objects positioned spatially in a CSS-drawn room. Feels like an actual room, more immersive. Objects have real positions.</p>
+      <div class="pros-cons" style="font-size:12px;margin-top:8px">
+        <div class="pros"><h4>Pros</h4><ul><li>Immersive "room" feel</li><li>Memorable spatial layout</li><li>Unique look</li></ul></div>
+        <div class="cons"><h4>Cons</h4><ul><li>More layout work per room</li><li>Harder on small screens</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-choice="c" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div style="background:#1e293b;border-radius:8px;padding:14px;font-size:13px;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;background:#334155;padding:8px;border-radius:5px;">
+          <span style="font-size:22px;">🪑</span>
+          <div><div style="color:#e2e8f0;font-weight:600">Chair</div><div style="color:#64748b;font-size:11px">Furniture · Centre of room</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;background:#334155;padding:8px;border-radius:5px;">
+          <span style="font-size:22px;">🕰️</span>
+          <div><div style="color:#e2e8f0;font-weight:600">Clock</div><div style="color:#64748b;font-size:11px">Decor · Above fireplace</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;background:#334155;padding:8px;border-radius:5px;">
+          <span style="font-size:22px;">🔑</span>
+          <div><div style="color:#e2e8f0;font-weight:600">Key</div><div style="color:#64748b;font-size:11px">Object · On the table</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;background:#334155;padding:8px;border-radius:5px;">
+          <span style="font-size:22px;">📚</span>
+          <div><div style="color:#e2e8f0;font-weight:600">Books</div><div style="color:#64748b;font-size:11px">Furniture · Bookshelf</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C — Annotated List</h3>
+      <p>Objects listed with emoji + name + location hint. Reads like a detective's scene notes. Easier to parse quickly.</p>
+      <div class="pros-cons" style="font-size:12px;margin-top:8px">
+        <div class="pros"><h4>Pros</h4><ul><li>Very easy to build</li><li>Location hints add strategy</li><li>Clean scroll on mobile</li></ul></div>
+        <div class="cons"><h4>Cons</h4><ul><li>Less visual/game-like</li><li>Less "wow" factor</li></ul></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p class="subtitle" style="margin-top:16px">Click your preferred approach, or describe something different in the terminal.</p>

@@ -1,0 +1,100 @@
+<h2>Home page with theme selector + theme-reactive hero</h2>
+<p class="subtitle">Click the Sci-Fi / 90's buttons below the orb — the whole hero (and background) changes live. Sci-fi has falling stars.</p>
+
+<style>
+  .home { position:relative; width:100%; height:420px; border-radius:16px; overflow:hidden; transition:background .6s; }
+  .home.scifi { background:radial-gradient(circle at 50% 30%, #16233f, #070b16 70%); }
+  .home.nineties { background:radial-gradient(circle at 50% 30%, #d8b27a, #7a5230 75%); }
+
+  /* falling stars layer (sci-fi only) */
+  .stars { position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .6s; }
+  .home.scifi .stars { opacity:1; }
+  .star { position:absolute; width:2px; height:2px; background:#cfe8ff; border-radius:50%;
+          box-shadow:0 0 6px #aee0ff; animation:fall linear infinite; }
+  .shoot { position:absolute; width:80px; height:2px;
+           background:linear-gradient(90deg, rgba(174,224,255,0), #cfe8ff);
+           animation:shoot linear infinite; opacity:.8; }
+  @keyframes fall { 0%{ transform:translateY(-20px); opacity:0 } 10%{opacity:1} 100%{ transform:translateY(440px); opacity:.2 } }
+  @keyframes shoot { 0%{ transform:translate(-100px,-40px) rotate(20deg); opacity:0 } 15%{opacity:1} 100%{ transform:translate(520px,260px) rotate(20deg); opacity:0 } }
+
+  /* warm dust for 90's */
+  .dust { position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .6s; }
+  .home.nineties .dust { opacity:1; }
+  .mote { position:absolute; width:4px;height:4px;border-radius:50%;background:rgba(255,240,210,.7);
+          box-shadow:0 0 6px rgba(255,230,180,.6); animation:float linear infinite;}
+  @keyframes float { 0%{transform:translateY(420px);opacity:0} 20%{opacity:.9} 100%{transform:translateY(-20px);opacity:0} }
+
+  .stage { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; z-index:2;}
+
+  .orb { position:relative; width:180px; height:180px; border-radius:50%;
+         animation:mvpulse 2.6s ease-in-out infinite; transition:background .6s, box-shadow .6s; }
+  .scifi .orb { background:radial-gradient(circle at 50% 45%, #0b2438 0%, #103f5c 42%, #2f9fd0 78%, #7fe3ff 100%);
+                box-shadow:0 0 44px rgba(90,210,255,.65), inset 0 0 50px rgba(0,0,0,.65); }
+  .nineties .orb { background:radial-gradient(circle at 50% 45%, #5a3410 0%, #9c5a1e 42%, #d99a3c 78%, #ffd98a 100%);
+                box-shadow:0 0 40px rgba(255,190,90,.55), inset 0 0 46px rgba(60,30,0,.6); }
+  .orb .fila { position:absolute; inset:0; border-radius:50%;
+        background:repeating-conic-gradient(from 0deg, transparent 0 16deg, rgba(255,255,255,.14) 16deg 18deg);
+        animation:mvspin 10s linear infinite; mix-blend-mode:screen; }
+  .orb .rim { position:absolute; inset:5px; border-radius:50%; }
+  .scifi .orb .rim { border:2px solid rgba(160,230,255,.5); box-shadow:0 0 16px rgba(127,227,255,.5) inset; }
+  .nineties .orb .rim { border:2px solid rgba(255,225,170,.6); box-shadow:0 0 16px rgba(255,200,120,.5) inset; }
+  .orb .ttl { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center;
+        font-weight:900; font-size:23px; line-height:1; color:transparent; -webkit-background-clip:text; background-clip:text;
+        background-size:200% auto; animation:mvshim 3s linear infinite; }
+  .scifi .orb .ttl { background-image:linear-gradient(90deg,#cdeeff,#fff,#cdeeff); filter:drop-shadow(0 0 10px rgba(120,210,255,.8)); }
+  .nineties .orb .ttl { background-image:linear-gradient(90deg,#fff0d0,#fff,#fff0d0); filter:drop-shadow(0 0 8px rgba(120,70,20,.7)); }
+
+  .tag { font-size:12px; letter-spacing:3px; text-transform:uppercase; transition:color .6s; }
+  .scifi .tag { color:#5e7fa6; } .nineties .tag { color:#7a5836; }
+
+  .picker { display:flex; gap:10px; }
+  .pick { padding:8px 18px; border-radius:10px; font-weight:700; cursor:pointer; border:2px solid transparent; background:rgba(0,0,0,.3); color:#cbd5e1; }
+  .pick.active.s { border-color:#7fe3ff; color:#7fe3ff; }
+  .pick.active.n { border-color:#ffce7a; color:#ffce7a; }
+  .begin { margin-top:4px; padding:12px 34px; border-radius:12px; font-weight:800; border:none; cursor:pointer;
+           background:#10b981; color:#04221a; }
+
+  @keyframes mvpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+  @keyframes mvspin{to{transform:rotate(360deg)}}
+  @keyframes mvshim{to{background-position:200% center}}
+</style>
+
+<div id="home" class="home scifi">
+  <div class="stars" id="stars"></div>
+  <div class="dust" id="dust"></div>
+  <div class="stage">
+    <div class="orb">
+      <div class="fila"></div><div class="rim"></div>
+      <div class="ttl">Memory<br>Verse</div>
+    </div>
+    <div class="tag">Every memory tells a story</div>
+    <div class="picker">
+      <button class="pick s active" onclick="setTheme('scifi')">🛰️ Sci-Fi Lab</button>
+      <button class="pick n" onclick="setTheme('nineties')">📺 90's Room</button>
+    </div>
+    <button class="begin">Begin ▶</button>
+  </div>
+</div>
+
+<script>
+  // populate falling stars + dust once
+  const stars = document.getElementById('stars');
+  for (let i=0;i<40;i++){ const s=document.createElement('div'); s.className='star';
+    s.style.left=Math.random()*100+'%'; s.style.animationDuration=(2+Math.random()*4)+'s';
+    s.style.animationDelay=(-Math.random()*5)+'s'; stars.appendChild(s); }
+  for (let i=0;i<3;i++){ const sh=document.createElement('div'); sh.className='shoot';
+    sh.style.top=(Math.random()*120)+'px'; sh.style.animationDuration=(3+Math.random()*3)+'s';
+    sh.style.animationDelay=(-Math.random()*6)+'s'; stars.appendChild(sh); }
+  const dust=document.getElementById('dust');
+  for (let i=0;i<26;i++){ const m=document.createElement('div'); m.className='mote';
+    m.style.left=Math.random()*100+'%'; m.style.animationDuration=(5+Math.random()*6)+'s';
+    m.style.animationDelay=(-Math.random()*8)+'s'; dust.appendChild(m); }
+  window.setTheme = (t) => {
+    const home=document.getElementById('home');
+    home.className='home '+t;
+    document.querySelectorAll('.pick').forEach(p=>p.classList.remove('active'));
+    document.querySelector('.pick.'+(t==='scifi'?'s':'n')).classList.add('active');
+  };
+</script>
+
+<p class="subtitle" style="margin-top:14px">Sci-fi = neon orb + falling/shooting stars. 90's = warm amber orb + floating dust motes. The orb title stays centered in both. Toggle and Begin live on the home page. Good?</p>

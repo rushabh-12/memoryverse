@@ -1,0 +1,27 @@
+export const scifi = {
+  id: "scifi",
+  name: "Sci-Fi Lab",
+  objects: [
+    { id: "canister",  label: "Canister",  icon: "canister",  zone: "shelf",   synonyms: ["tank", "cylinder"] },
+    { id: "datapad",   label: "Data Pad",  icon: "datapad",   zone: "shelf",   synonyms: ["tablet", "pad"] },
+    { id: "helmet",    label: "Helmet",    icon: "helmet",    zone: "surface", synonyms: ["spacesuit"] },
+    { id: "robot",     label: "Robot",     icon: "robot",     zone: "floor",   synonyms: ["droid", "bot"] },
+    { id: "beaker",    label: "Beaker",    icon: "beaker",    zone: "shelf",   synonyms: ["flask"] },
+    { id: "keycard",   label: "Keycard",   icon: "keycard",   zone: "surface", synonyms: ["card", "keypass"] },
+    { id: "blaster",   label: "Blaster",   icon: "blaster",   zone: "surface", synonyms: ["gun", "laser"] },
+    { id: "reactor",   label: "Reactor",   icon: "reactor",   zone: "floor",   synonyms: ["core"] },
+    { id: "satellite", label: "Satellite", icon: "satellite", zone: "shelf",   synonyms: ["probe"] },
+    { id: "capsule",   label: "Capsule",   icon: "capsule",   zone: "floor",   synonyms: ["pod"] },
+    { id: "console",   label: "Console",   icon: "console",   zone: "floor",   synonyms: ["terminal", "computer"] },
+    { id: "hologram",  label: "Hologram",  icon: "hologram",  zone: "floor",   synonyms: ["holo"] },
+    { id: "wrench",    label: "Wrench",    icon: "wrench",    zone: "surface", synonyms: ["tool", "spanner"] },
+    { id: "battery",   label: "Battery",   icon: "battery",   zone: "shelf",   synonyms: ["cell", "power"] },
+    { id: "visor",     label: "Visor",     icon: "visor",     zone: "shelf",   synonyms: ["goggles"] },
+  ],
+  decoys: ["teapot", "umbrella", "sandwich", "skateboard", "violin", "cactus"],
+  slots: {
+    shelf:   [{ x: 18, y: 40 }, { x: 40, y: 40 }, { x: 62, y: 40 }, { x: 84, y: 40 }],
+    surface: [{ x: 28, y: 58 }, { x: 52, y: 58 }],
+    floor:   [{ x: 16, y: 82 }, { x: 38, y: 84 }, { x: 58, y: 82 }, { x: 80, y: 84 }],
+  },
+};

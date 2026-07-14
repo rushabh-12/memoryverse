@@ -1,0 +1,63 @@
+<h2>"Structured random" — real room, still unpredictable</h2>
+<p class="subtitle">Same furniture each time (so it looks like a room), but a different object SET in different slots each round. Two rounds of the same room below — notice nothing is in the same place.</p>
+
+<style>
+  .room2 { position:relative; width:100%; height:210px; border-radius:12px; overflow:hidden;
+           background:linear-gradient(#c9a979 0 56%, #6b4a2a 56% 58%, #8c5c2e 58% 100%); }
+  .wp { position:absolute;top:0;left:0;right:0;height:56%;background:repeating-linear-gradient(90deg,#c9a979 0 16px,#bd9b67 16px 32px);opacity:.55; }
+  .win { position:absolute;top:9%;left:7%;width:62px;height:48px;background:linear-gradient(#bfe1f0,#9cc8de);border:5px solid #efe7d6;border-radius:3px; }
+  .shelf { position:absolute;top:34%;right:6%;width:110px;height:9px;background:#5a3d22;border-radius:2px;box-shadow:0 4px 5px rgba(0,0,0,.25); }
+  .sofa { position:absolute;bottom:10%;left:6%;width:130px;height:54px;background:#7b4a8a;border-radius:12px 12px 5px 5px;box-shadow:0 5px 7px rgba(0,0,0,.3); }
+  .table { position:absolute;bottom:12%;right:28%;width:40px;height:34px;background:#6b4a2a;border-radius:4px; }
+  .sh { filter: drop-shadow(0 4px 3px rgba(0,0,0,.4)); }
+  /* slot anchors are the SAME structure; only the emoji + which slot differ between rounds */
+</style>
+
+<div class="split">
+  <div class="mockup">
+    <div class="mockup-header">Round 1</div>
+    <div class="mockup-body">
+      <div class="room2">
+        <div class="wp"></div><div class="win"></div><div class="shelf"></div><div class="sofa"></div><div class="table"></div>
+        <!-- shelf slots -->
+        <span class="sh" style="position:absolute;top:16%;right:8%;font-size:34px">🕰️</span>
+        <span class="sh" style="position:absolute;top:18%;right:26%;font-size:32px">📚</span>
+        <!-- sofa -->
+        <span class="sh" style="position:absolute;bottom:26%;left:12%;font-size:38px">🛋️</span>
+        <!-- table -->
+        <span class="sh" style="position:absolute;bottom:22%;right:28%;font-size:34px">💡</span>
+        <!-- floor -->
+        <span class="sh" style="position:absolute;bottom:9%;left:48%;font-size:40px">🪴</span>
+        <span class="sh" style="position:absolute;bottom:10%;right:8%;font-size:36px">🎸</span>
+      </div>
+      <p class="label" style="margin-top:8px">Clock+books on shelf · plant & guitar on floor</p>
+    </div>
+  </div>
+
+  <div class="mockup">
+    <div class="mockup-header">Round 2 (same room)</div>
+    <div class="mockup-body">
+      <div class="room2">
+        <div class="wp"></div><div class="win"></div><div class="shelf"></div><div class="sofa"></div><div class="table"></div>
+        <!-- DIFFERENT objects, DIFFERENT slots -->
+        <span class="sh" style="position:absolute;top:17%;right:9%;font-size:34px">📻</span>
+        <span class="sh" style="position:absolute;top:18%;right:28%;font-size:32px">📺</span>
+        <span class="sh" style="position:absolute;bottom:28%;left:14%;font-size:36px">☎️</span>
+        <span class="sh" style="position:absolute;bottom:22%;right:28%;font-size:34px">🏺</span>
+        <span class="sh" style="position:absolute;bottom:9%;left:46%;font-size:40px">🪑</span>
+        <span class="sh" style="position:absolute;bottom:10%;right:9%;font-size:34px">🖼️</span>
+      </div>
+      <p class="label" style="margin-top:8px">Radio+TV on shelf · phone & vase elsewhere</p>
+    </div>
+  </div>
+</div>
+
+<h3 style="margin-top:16px">What makes it a real game (replayable + challenging)</h3>
+<div class="options">
+  <div class="option"><div class="letter">1</div><div class="content"><h3>Random object set + slots each round</h3><p>Different items in different places every play — nothing to pre-memorize.</p></div></div>
+  <div class="option"><div class="letter">2</div><div class="content"><h3>Difficulty knobs</h3><p>More objects + less time = harder. Easy 8/45s → Hard 16/25s.</p></div></div>
+  <div class="option"><div class="letter">3</div><div class="content"><h3>Score + streak drive replay</h3><p>Beat your best; accuracy %, combo for fast recall.</p></div></div>
+  <div class="option"><div class="letter">4</div><div class="content"><h3>Later: distractors (Expert)</h3><p>Similar-looking objects & decoys to fool quick glances.</p></div></div>
+</div>
+
+<p class="subtitle" style="margin-top:14px">The thing being graded is WHICH objects were there — position just helps you remember. Make sense? Tell me in the terminal.</p>

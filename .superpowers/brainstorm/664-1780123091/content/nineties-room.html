@@ -1,0 +1,84 @@
+<h2>90's room — same line-art style, warm retro feel</h2>
+<p class="subtitle">Same rendering as the sci-fi room (CSS room + game-icons.net line-art objects), just a warm retro palette. This is what "one consistent style, two themes" looks like.</p>
+
+<style>
+  .nineties {
+    position:relative; width:100%; height:300px; border-radius:14px; overflow:hidden;
+    background: linear-gradient(#caa978 0 60%, #6b4a2a 60% 62%, #84572b 62% 100%);
+    box-shadow: inset 0 0 70px rgba(60,30,10,.4);
+  }
+  .nineties .wallpaper {
+    position:absolute; inset:0 0 40% 0;
+    background-image: repeating-linear-gradient(90deg, rgba(150,110,60,.0) 0 30px, rgba(120,80,40,.18) 30px 32px);
+  }
+  .nineties .window {
+    position:absolute; top:10%; left:8%; width:120px; height:90px;
+    background: linear-gradient(#bfe3f2, #8fc6df); border:8px solid #efe4cf; border-radius:4px;
+    box-shadow: 0 4px 10px rgba(0,0,0,.25);
+  }
+  .nineties .window::before { content:""; position:absolute; inset:0; border-left:7px solid #efe4cf; transform:translateX(53px); }
+  .nineties .window::after { content:""; position:absolute; inset:0; border-top:7px solid #efe4cf; transform:translateY(38px); }
+  .nineties .shelf {
+    position:absolute; right:7%; top:36%; width:150px; height:12px; background:linear-gradient(#6b4a2a,#4e3318);
+    border-radius:2px; box-shadow:0 6px 8px rgba(0,0,0,.3);
+  }
+  .nineties .sofa {
+    position:absolute; left:6%; bottom:9%; width:170px; height:74px; background:#a85d4e; border-radius:16px 16px 6px 6px;
+    box-shadow:0 7px 10px rgba(0,0,0,.35);
+  }
+  .nineties .sofa::before { content:""; position:absolute; top:18px; left:12px; right:12px; height:34px; background:#bd6e5d; border-radius:12px; }
+  .nineties .rug {
+    position:absolute; bottom:6%; left:50%; transform:translateX(-50%); width:200px; height:30px;
+    background:radial-gradient(ellipse, #9a6b3b, #7d5026); border-radius:50%; opacity:.55;
+  }
+  .ob2 { position:absolute; }
+  .ob2 svg { width:56px; height:56px; display:block;
+    filter: drop-shadow(0 5px 4px rgba(40,20,0,.5)); }
+  .ob2 svg * { stroke:#fff3df; fill:none; stroke-width:5; vector-effect:non-scaling-stroke; }
+  .ok2 svg * { stroke:#4fce7e; } .ok2 svg{ filter:drop-shadow(0 0 7px rgba(80,220,130,.9)); }
+  .miss2 svg * { stroke:#ee5d68; } .miss2 svg{ filter:drop-shadow(0 0 7px rgba(255,100,110,.9)); }
+</style>
+
+<div class="nineties">
+  <div class="wallpaper"></div>
+  <div class="window"></div>
+  <div class="shelf"></div>
+  <div class="sofa"></div>
+  <div class="rug"></div>
+
+  <!-- TV on shelf -->
+  <div class="ob2" style="right:9%; top:21%"><svg viewBox="0 0 100 100"><rect x="22" y="30" width="48" height="40" rx="5"/><line x1="74" y1="40" x2="80" y2="40"/><line x1="74" y1="52" x2="80" y2="52"/><rect x="30" y="38" width="32" height="24" rx="2"/></svg></div>
+  <!-- cassette on shelf -->
+  <div class="ob2 ok2" style="right:30%; top:23%"><svg viewBox="0 0 100 100"><rect x="22" y="34" width="56" height="34" rx="4"/><circle cx="40" cy="51" r="6"/><circle cx="60" cy="51" r="6"/></svg></div>
+  <!-- lamp on floor -->
+  <div class="ob2" style="left:50%; bottom:9%"><svg viewBox="0 0 100 100"><path d="M38 30 h24 l8 22 h-40 z"/><line x1="50" y1="52" x2="50" y2="78"/><line x1="38" y1="78" x2="62" y2="78"/></svg></div>
+  <!-- telephone on sofa arm -->
+  <div class="ob2 miss2" style="left:12%; bottom:30%"><svg viewBox="0 0 100 100"><rect x="28" y="44" width="44" height="22" rx="6"/><path d="M30 44 a20 20 0 0 1 40 0"/><line x1="50" y1="30" x2="50" y2="24"/></svg></div>
+  <!-- books on floor -->
+  <div class="ob2" style="left:30%; bottom:8%"><svg viewBox="0 0 100 100"><rect x="30" y="30" width="40" height="44" rx="3"/><line x1="38" y1="30" x2="38" y2="74"/><line x1="46" y1="36" x2="64" y2="36"/></svg></div>
+  <!-- radio on floor -->
+  <div class="ob2" style="right:16%; bottom:10%"><svg viewBox="0 0 100 100"><rect x="24" y="36" width="52" height="32" rx="5"/><circle cx="38" cy="52" r="8"/><line x1="54" y1="44" x2="70" y2="44"/><line x1="54" y1="52" x2="70" y2="52"/></svg></div>
+</div>
+
+<h3 style="margin-top:14px">Two themes, one engine</h3>
+<div class="pros-cons">
+  <div class="pros">
+    <h4>Consistent line-art (recommended)</h4>
+    <ul>
+      <li>One rendering path for both rooms — easy to build & maintain</li>
+      <li>Recolors per theme (neon cyan / warm cream) AND for green/red highlights</li>
+      <li>Tiny SVG files, no asset pipeline — setup stays trivial</li>
+      <li>CC BY 3.0: one credit line covers everything</li>
+    </ul>
+  </div>
+  <div class="cons">
+    <h4>Alt: pixel art for 90's</h4>
+    <ul>
+      <li>More authentically nostalgic / detailed</li>
+      <li>BUT second rendering path, mixed licenses, harder highlight recolor</li>
+      <li>More setup — cuts against "easy to run"</li>
+    </ul>
+  </div>
+</div>
+
+<p class="subtitle" style="margin-top:12px">Compare this with the sci-fi room (previous screen). Does the consistent line-art style work for both? Tell me in the terminal.</p>

@@ -1,0 +1,57 @@
+<h2>MemoryVerse logo — title inside the orb</h2>
+<p class="subtitle">Spark removed. "MemoryVerse" sits centered inside the pulsing neon orb. Live & animating.</p>
+
+<style>
+  .hero2{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px;
+          height:360px; border-radius:16px;
+          background:radial-gradient(circle at 50% 35%, #16233f, #070b16 70%); }
+
+  .orbwrap{ position:relative; width:230px; height:230px; }
+
+  .orb2{ position:absolute; inset:0; border-radius:50%;
+        /* darker center so the title reads, bright cyan rim */
+        background:radial-gradient(circle at 50% 45%, #0b2438 0%, #103f5c 42%, #2f9fd0 78%, #7fe3ff 100%);
+        box-shadow:0 0 44px rgba(90,210,255,.65), inset 0 0 50px rgba(0,0,0,.65);
+        animation:pulse 2.6s ease-in-out infinite;}
+  /* rotating neural filaments */
+  .orb2::after{content:"";position:absolute;inset:0;border-radius:50%;
+        background:repeating-conic-gradient(from 0deg, transparent 0 16deg, rgba(180,235,255,.16) 16deg 18deg);
+        animation:spin 10s linear infinite; mix-blend-mode:screen;}
+  /* glowing rim ring */
+  .rim{ position:absolute; inset:6px; border-radius:50%; border:2px solid rgba(160,230,255,.5);
+        box-shadow:0 0 16px rgba(127,227,255,.5) inset; }
+
+  .label{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:2;}
+  .word2{ font-weight:900; font-size:30px; line-height:1; letter-spacing:.5px;
+          background:linear-gradient(90deg,#cdeeff,#ffffff,#cdeeff); background-size:200% auto;
+          -webkit-background-clip:text; background-clip:text; color:transparent;
+          animation:sh 3s linear infinite;
+          filter: drop-shadow(0 0 10px rgba(120,210,255,.8)); text-align:center;}
+  .word2 small{ display:block; font-size:30px; }
+
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes sh{to{background-position:200% center}}
+
+  .tag2{ color:#5e7fa6; font-size:13px; letter-spacing:3px; text-transform:uppercase;}
+</style>
+
+<div class="hero2">
+  <div class="orbwrap">
+    <div class="orb2"></div>
+    <div class="rim"></div>
+    <div class="label">
+      <span class="word2">Memory<small>Verse</small></span>
+    </div>
+  </div>
+  <div class="tag2">Every memory tells a story</div>
+</div>
+
+<h3 style="margin-top:14px">Notes</h3>
+<ul>
+  <li>Orb center darkened so the white shimmer title stays readable; bright cyan rim keeps the glow.</li>
+  <li>Title stacked "Memory / Verse" to fit the circle — say if you'd rather it on one line (smaller) or curved along the orb.</li>
+  <li>Begin button would sit under this.</li>
+</ul>
+
+<p class="subtitle" style="margin-top:8px">Click it if this works, or tell me tweaks — one-line vs stacked title, bigger orb, keep/drop the tagline.</p>
